@@ -320,3 +320,12 @@ a.ct.card3d:hover { background: var(--ac); } a.ct.card3d:hover::before { backgro
 .v-logo { background: #000; } .v-logo img { object-fit: contain; }
 .cb-ic.logo { background: #000; } .cb-ic.logo img { object-fit: contain; }
 .v-logo img[src*="editos"], .cb-ic.logo img[src*="editos"] { width: 76%; height: 76%; border-radius: 4px; }
+
+/* touch-scroll-fix */
+/* Phones: blur behind sticky/fixed bars is re-drawn on every scroll frame and makes scrolling stick. Use solid bars on touch screens. */
+@media (hover: none) and (pointer: coarse) {
+  html { scroll-behavior: auto !important; }
+  body { overflow-x: hidden; overflow-x: clip; }
+  *, *::before, *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  .topbar, .appnav, .statusbar, .nav, .top, .tabbar, .my-top, .vnav { background-color: var(--bg) !important; }
+}
